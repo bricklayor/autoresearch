@@ -17,11 +17,14 @@ dependencies = [
 ]
 
 [tool.uv.sources]
+# CPU-only wheels: this environment has no NVIDIA GPU.
+# For CUDA machines, switch the index back to pytorch-cu128
+# (url = "https://download.pytorch.org/whl/cu128").
 torch = [
-    { index = "pytorch-cu128" },
+    { index = "pytorch-cpu" },
 ]
 
 [[tool.uv.index]]
-name = "pytorch-cu128"
-url = "https://download.pytorch.org/whl/cu128"
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
 explicit = true
